@@ -1,2 +1,4 @@
 1|Ivo|Andric|1892-10-09|Travnik|bb|Travnik|Bosna i Hercegovina|ivo.andric@pisac.com|+38163456789|012345975|134
 2|Isidora|Sekulic|1877-02-16|Mosorin|bb|Mosorin|Srbija|isidora.sekulic@twin.com|+38164899221|0112346543|149
+3|Ilija|Kovacevic|1948-07-16|Jirecekova|Nepoznat|Novi Sad|Srbija|kov@uns.ac.rs|+38164567543|015432677|50
+4|Mesa|Selimovic|1900-06-15|Andricev venac|2|Beograd|Srbija|mesa.selimovic@autor.rs|+38163456754|012433567|100
