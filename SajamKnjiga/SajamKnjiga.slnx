@@ -1,4 +1,5 @@
 <Solution>
   <Project Path="SajamKnjiga.CLI/SajamKnjiga.CLI.csproj" />
   <Project Path="SajamKnjiga.Core/SajamKnjiga.Core.csproj" />
+  <Project Path="SajamKnjiga.GUI/SajamKnjiga.GUI.csproj" />
 </Solution>
