@@ -194,6 +194,7 @@ AutorDTO : INotifyPropertyChanged, IDataErrorInfo
         if(PropertyChanged != null)
         {
             PropertyChanged(this, new PropertyChangedEventArgs(name));
+            PropertyChanged(this, new PropertyChangedEventArgs("IsValid"));
         }
     }
     public string Error => "";

@@ -14,6 +14,7 @@ using SajamKnjiga.Core.Observer;
 using SajamKnjiga.GUI.Controller;
 using SajamKnjiga.GUI.DTO;
 using SajamKnjiga.Core.Model;
+using SajamKnjiga.GUI.View;
 
 namespace SajamKnjiga.GUI;
 
@@ -48,7 +49,9 @@ public partial class MainWindow : Window, IObserver
     }
     private void Add_Click(object sender, RoutedEventArgs e)
     {
-        //bice
+        DodajAutora dijalog = new DodajAutora(autorController);
+        dijalog.Owner = this;
+        dijalog.ShowDialog();
     }
     private void Edit_Click(object sender, RoutedEventArgs e)
     {
