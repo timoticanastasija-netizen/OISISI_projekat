@@ -55,7 +55,15 @@ public partial class MainWindow : Window, IObserver
     }
     private void Edit_Click(object sender, RoutedEventArgs e)
     {
-        //bice
+        if (SelectedAutor == null)
+    {
+        MessageBox.Show("Molim Vas izaberite autora kog želite da izmenite");
+        return;
+    }
+
+    IzmeniAutora dijalog = new IzmeniAutora(autorController, SelectedAutor);
+    dijalog.Owner = this;
+    dijalog.ShowDialog();
     }
     private void Search_Click(object sender, RoutedEventArgs e)
     {

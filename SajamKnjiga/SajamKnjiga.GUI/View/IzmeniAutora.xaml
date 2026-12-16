@@ -1,0 +1,97 @@
+<Window x:Class="SajamKnjiga.GUI.View.IzmeniAutora"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Izmena autora" Width="450"
+        SizeToContent="Height" ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner">
+    <Window.Resources>
+        <ControlTemplate x:Key="ValidationTemplate">
+            <StackPanel>
+                <AdornedElementPlaceholder />
+                <TextBlock Text="{Binding [0].ErrorContent}" Foreground="Red" />
+            </StackPanel>
+        </ControlTemplate>
+    </Window.Resources>
+    <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="2*" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Label Grid.Row="0" Grid.Column="0">Ime</Label>
+        <TextBox Grid.Row="0" Grid.Column="1" Margin="0 0 0 8"
+                 Text="{Binding Path=IzmenjeniAutor.Ime, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                 Validation.ErrorTemplate="{StaticResource ValidationTemplate}" />
+
+        <Label Grid.Row="1" Grid.Column="0">Prezime</Label>
+        <TextBox Grid.Row="1" Grid.Column="1" Margin="0 0 0 8"
+                 Text="{Binding Path=IzmenjeniAutor.Prezime, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                 Validation.ErrorTemplate="{StaticResource ValidationTemplate}" />
+
+        <Label Grid.Row="2" Grid.Column="0">Broj lične karte</Label>
+        <TextBox Grid.Row="2" Grid.Column="1" Margin="0 0 0 8"
+                 Text="{Binding Path=IzmenjeniAutor.BrojLicneKarte, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                 Validation.ErrorTemplate="{StaticResource ValidationTemplate}" />
+
+        <Label Grid.Row="3" Grid.Column="0">Datum rođenja</Label>
+        <DatePicker Grid.Row="3" Grid.Column="1" Margin="0 0 0 8"
+                    SelectedDate="{Binding Path=IzmenjeniAutor.DatumRodjenja, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                    Validation.ErrorTemplate="{StaticResource ValidationTemplate}" />
+
+        <Label Grid.Row="4" Grid.Column="0">Email</Label>
+        <TextBox Grid.Row="4" Grid.Column="1" Margin="0 0 0 8"
+                 Text="{Binding Path=IzmenjeniAutor.Email, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                 Validation.ErrorTemplate="{StaticResource ValidationTemplate}" />
+
+        <Label Grid.Row="5" Grid.Column="0">Telefon</Label>
+        <TextBox Grid.Row="5" Grid.Column="1" Margin="0 0 0 8"
+                 Text="{Binding Path=IzmenjeniAutor.Telefon, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                 Validation.ErrorTemplate="{StaticResource ValidationTemplate}" />
+
+        <Label Grid.Row="6" Grid.Column="0">Godine iskustva</Label>
+        <TextBox Grid.Row="6" Grid.Column="1" Margin="0 0 0 8"
+                 Text="{Binding Path=IzmenjeniAutor.GodineIskustva, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                 Validation.ErrorTemplate="{StaticResource ValidationTemplate}" />
+
+        <Label Grid.Row="7" Grid.Column="0">Ulica</Label>
+        <TextBox Grid.Row="7" Grid.Column="1" Margin="0 0 0 8"
+                 Text="{Binding Path=IzmenjeniAutor.Ulica, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                 Validation.ErrorTemplate="{StaticResource ValidationTemplate}" />
+
+        <Label Grid.Row="8" Grid.Column="0">Broj</Label>
+        <TextBox Grid.Row="8" Grid.Column="1" Margin="0 0 0 8"
+                 Text="{Binding Path=IzmenjeniAutor.Broj, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                 Validation.ErrorTemplate="{StaticResource ValidationTemplate}" />
+
+        <Label Grid.Row="9" Grid.Column="0">Grad</Label>
+        <TextBox Grid.Row="9" Grid.Column="1" Margin="0 0 0 8"
+                 Text="{Binding Path=IzmenjeniAutor.Grad, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                 Validation.ErrorTemplate="{StaticResource ValidationTemplate}" />
+
+        <Label Grid.Row="10" Grid.Column="0">Država</Label>
+        <TextBox Grid.Row="10" Grid.Column="1" Margin="0 0 0 8"
+                 Text="{Binding Path=IzmenjeniAutor.Drzava, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                 Validation.ErrorTemplate="{StaticResource ValidationTemplate}" />
+
+        <StackPanel Grid.Row="11" Grid.ColumnSpan="2" Orientation="Horizontal"
+                    HorizontalAlignment="Center" Margin="0 10 0 0">
+            <Button Content="Potvrdi" Width="90" Margin="0 0 10 0"
+                    IsEnabled="{Binding IzmenjeniAutor.IsValid}" Click="Potvrdi_Click" />
+            <Button Content="Odustani" Width="90" Click="Odustani_Click" />
+        </StackPanel>
+    </Grid>
+</Window>
