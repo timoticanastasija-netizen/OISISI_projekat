@@ -21,7 +21,7 @@
             <Button Content="Pretraži" Click="Search_Click" />
         </ToolBar>
 
-        <TabControl>
+        <TabControl x:Name="Tabovi">
             <TabItem Header="Posetioci">
                 <DataGrid />
             </TabItem>
@@ -40,7 +40,18 @@
                 </DataGrid>
             </TabItem>
             <TabItem Header="Knjige">
-                <DataGrid />
+                <DataGrid AutoGenerateColumns="False"
+                          ItemsSource="{Binding Knjige, UpdateSourceTrigger=PropertyChanged}"
+                          SelectedItem="{Binding SelectedKnjiga, UpdateSourceTrigger=PropertyChanged}"
+                          SelectionMode="Single" IsReadOnly="True">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ISBN" Binding="{Binding Isbn}"/>
+                        <DataGridTextColumn Header="Naziv" Binding="{Binding Naziv}"/>
+                        <DataGridTextColumn Header="Cena" Binding="{Binding Cena, StringFormat=F2}"/>
+                        <DataGridTextColumn Header="Godina izdanja" Binding="{Binding GodinaIzdavanja}"/>
+                        <DataGridTextColumn Header="Žanr" Binding="{Binding Zanr}"/>
+                    </DataGrid.Columns>
+                </DataGrid>
             </TabItem>
         </TabControl>
 

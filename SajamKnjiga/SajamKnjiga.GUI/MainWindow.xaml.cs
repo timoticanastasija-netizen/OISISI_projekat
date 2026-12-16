@@ -9,7 +9,6 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 using System.Collections.ObjectModel;
-using SajamKnjiga.Core.DAO;
 using SajamKnjiga.Core.Observer;
 using SajamKnjiga.GUI.Controller;
 using SajamKnjiga.GUI.DTO;
@@ -18,27 +17,36 @@ using SajamKnjiga.GUI.View;
 
 namespace SajamKnjiga.GUI;
 
-/// <summary>
-/// Interaction logic for MainWindow.xaml
-/// </summary>
 public partial class MainWindow : Window, IObserver
 {
     public ObservableCollection<AutorDTO> Autori { get; set; }
     public AutorDTO? SelectedAutor { get; set; }
     public AutorController autorController { get; set; }
 
+    public ObservableCollection<KnjigaDTO> Knjige { get; set; }
+    public KnjigaDTO? SelectedKnjiga { get; set; }
+    public KnjigaController knjigaController { get; set; }
+
     public MainWindow()
     {
         InitializeComponent();
-        Width= SystemParameters.PrimaryScreenWidth*0.75;
-        Height= SystemParameters.PrimaryScreenHeight*0.75;
+        Width = SystemParameters.PrimaryScreenWidth * 0.75;
+        Height = SystemParameters.PrimaryScreenHeight * 0.75;
         DataContext = this;
+
         Kontroleri kontroleri = new Kontroleri();
+
         Autori = new ObservableCollection<AutorDTO>();
         autorController = kontroleri.AutorController;
         autorController.Subscribe(this);
+
+        Knjige = new ObservableCollection<KnjigaDTO>();
+        knjigaController = kontroleri.KnjigaController;
+        knjigaController.Subscribe(this);
+
         Update();
     }
+
     public void Update()
     {
         Autori.Clear();
@@ -46,48 +54,84 @@ public partial class MainWindow : Window, IObserver
         {
             Autori.Add(new AutorDTO(autor));
         }
-    }
-    private void Add_Click(object sender, RoutedEventArgs e)
-    {
-        DodajAutora dijalog = new DodajAutora(autorController);
-        dijalog.Owner = this;
-        dijalog.ShowDialog();
-    }
-    private void Edit_Click(object sender, RoutedEventArgs e)
-    {
-        if (SelectedAutor == null)
-    {
-        MessageBox.Show("Molim Vas izaberite autora kog želite da izmenite");
-        return;
+
+        Knjige.Clear();
+        foreach (Knjiga knjiga in knjigaController.GetAllKnjige())
+        {
+            Knjige.Add(new KnjigaDTO(knjiga));
+        }
     }
 
-    IzmeniAutora dijalog = new IzmeniAutora(autorController, SelectedAutor);
-    dijalog.Owner = this;
-    dijalog.ShowDialog();
+    private void Add_Click(object sender, RoutedEventArgs e)
+    {
+        if (Tabovi.SelectedIndex == 1)
+        {
+            DodajAutora dijalog = new DodajAutora(autorController);
+            dijalog.Owner = this;
+            dijalog.ShowDialog();
+        }
     }
+
+    private void Edit_Click(object sender, RoutedEventArgs e)
+    {
+        if (Tabovi.SelectedIndex == 1)
+        {
+            if (SelectedAutor == null)
+            {
+                MessageBox.Show("Molim Vas izaberite autora kog želite da izmenite");
+                return;
+            }
+
+            IzmeniAutora dijalog = new IzmeniAutora(autorController, SelectedAutor);
+            dijalog.Owner = this;
+            dijalog.ShowDialog();
+        }
+    }
+
     private void Search_Click(object sender, RoutedEventArgs e)
     {
         //bice
     }
+
     private void Delete_Click(object sender, RoutedEventArgs e)
     {
-        if (SelectedAutor == null)
+        if (Tabovi.SelectedIndex == 1)
         {
-            MessageBox.Show("Molim Vas izaberite autora kog zelite da obrisete");
-            return;
+            if (SelectedAutor == null)
+            {
+                MessageBox.Show("Molim Vas izaberite autora kog želite da obrišete");
+                return;
+            }
+
+            MessageBoxResult rezultat = MessageBox.Show(
+                "Da li ste sigurni da želite da obrišete autora " + SelectedAutor.Ime + " " + SelectedAutor.Prezime + "?",
+                "Brisanje autora",
+                MessageBoxButton.YesNo,
+                MessageBoxImage.Question);
+
+            if (rezultat == MessageBoxResult.Yes)
+            {
+                autorController.DeleteAutor(SelectedAutor.Id);
+            }
         }
-
-        MessageBoxResult rezultat = MessageBox.Show(
-            "Da li ste sigurni da želite da obrišete autora " + SelectedAutor.Ime + " " + SelectedAutor.Prezime + "?", 
-            "Brisanje autora",
-            MessageBoxButton.YesNo,
-            MessageBoxImage.Question);
-
-        if (rezultat == MessageBoxResult.Yes)
+        else if (Tabovi.SelectedIndex == 2)
         {
-            autorController.DeleteAutor(SelectedAutor.Id);
+            if (SelectedKnjiga == null)
+            {
+                MessageBox.Show("Molim Vas izaberite knjigu koju želite da obrišete");
+                return;
+            }
+
+            MessageBoxResult rezultat = MessageBox.Show(
+                "Da li ste sigurni da želite da obrišete knjigu " + SelectedKnjiga.Naziv + "?",
+                "Brisanje knjige",
+                MessageBoxButton.YesNo,
+                MessageBoxImage.Question);
+
+            if (rezultat == MessageBoxResult.Yes)
+            {
+                knjigaController.DeleteKnjiga(SelectedKnjiga.Id);
+            }
         }
-        
     }
-
 }

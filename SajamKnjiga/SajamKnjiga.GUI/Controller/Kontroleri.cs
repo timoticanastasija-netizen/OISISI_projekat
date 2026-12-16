@@ -5,6 +5,7 @@ namespace SajamKnjiga.GUI.Controller;
 public class Kontroleri
 {
     public AutorController AutorController { get; set; }
+    public KnjigaController KnjigaController { get; set; }
 
     public Kontroleri()
     {
@@ -16,11 +17,12 @@ public class Kontroleri
         PosetilacDAO posetilacDAO = new PosetilacDAO();
 
         knjigaDAO.Povezi(autorDAO.NadjiSveAutore());
-        kupovinaDAO.PoveziKupovineSaPosetiocima(posetilacDAO.NadjiSvePosetioce(),knjigaDAO.SveKnjige());
+        kupovinaDAO.PoveziKupovineSaPosetiocima(posetilacDAO.NadjiSvePosetioce(), knjigaDAO.SveKnjige());
         knjigaDAO.PoveziKupce(kupovinaDAO.NadjiSveKupovine());
         izdavacDAO.Povezi(autorDAO.NadjiSveAutore(), knjigaDAO.SveKnjige());
-        listaZeljaDAO.Povezi(posetilacDAO.NadjiSvePosetioce(),knjigaDAO.SveKnjige());
+        listaZeljaDAO.Povezi(posetilacDAO.NadjiSvePosetioce(), knjigaDAO.SveKnjige());
 
         AutorController = new AutorController(autorDAO);
+        KnjigaController = new KnjigaController(knjigaDAO);
     }
 }

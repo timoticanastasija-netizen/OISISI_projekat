@@ -1,5 +1,6 @@
 using SajamKnjiga.Core.Model;
 using SajamKnjiga.Core.Storage;
+using SajamKnjiga.Core.Observer;
 
 namespace SajamKnjiga.Core.DAO;
 //Po Vezbi 3
@@ -11,6 +12,7 @@ public class KnjigaDAO{
     private readonly Storage<AutorKnjiga> _vezeStorage;
     private readonly KupovinaDAO _kupovinaDAO;
     private readonly ListaZeljaDAO _listaZeljaDAO;
+    public Subject KnjigaSubject;
 
     public KnjigaDAO(KupovinaDAO kupovinaDAO, ListaZeljaDAO listaZeljaDAO) {
         _kupovinaDAO = kupovinaDAO;
@@ -19,6 +21,7 @@ public class KnjigaDAO{
         _knjige = _storage.Load();
         _vezeStorage = new Storage<AutorKnjiga>("autoriKnjiga.txt");
         _veze = _vezeStorage.Load();
+        KnjigaSubject= new Subject();
        
     }
     // Povezuje knjige sa autorima na osnovu veza iz fajla "autoriKnjiga.txt".
@@ -73,6 +76,7 @@ public class KnjigaDAO{
         foreach (Autor autor in knjiga.Autori) autor.Knjige.Add(knjiga);
         _storage.Save(_knjige);
         SacuvajVeze();
+        KnjigaSubject.NotifyObservers();
         return knjiga;
     }
 
@@ -102,6 +106,7 @@ public class KnjigaDAO{
 
         _storage.Save(_knjige);
         SacuvajVeze();
+        KnjigaSubject.NotifyObservers();
         return stara;
     }
 // Kada se knjiga brise obrise obrise su se i kupovine i stavke lista zelja povezane sa njom.
@@ -120,6 +125,7 @@ public class KnjigaDAO{
         _knjige.Remove(knjiga);
         _storage.Save(_knjige);
         SacuvajVeze();
+        KnjigaSubject.NotifyObservers();
         return knjiga;
     }
 
@@ -140,5 +146,6 @@ public class KnjigaDAO{
             knjiga.Autori.Remove(autor);
         }
         SacuvajVeze();
+        KnjigaSubject.NotifyObservers();
     }
 }
