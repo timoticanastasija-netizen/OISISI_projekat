@@ -32,22 +32,9 @@ public partial class MainWindow : Window, IObserver
         Width= SystemParameters.PrimaryScreenWidth*0.75;
         Height= SystemParameters.PrimaryScreenHeight*0.75;
         DataContext = this;
-
-        KupovinaDAO kupovinaDAO = new KupovinaDAO();
-        ListaZeljaDAO listaZeljaDAO = new ListaZeljaDAO();
-        KnjigaDAO knjigaDAO = new KnjigaDAO(kupovinaDAO, listaZeljaDAO);
-        IzdavacDAO izdavacDAO = new IzdavacDAO();
-        AutorDAO autorDAO = new AutorDAO(knjigaDAO, izdavacDAO);
-        PosetilacDAO posetilacDAO = new PosetilacDAO();
-
-        knjigaDAO.Povezi(autorDAO.NadjiSveAutore());
-        kupovinaDAO.PoveziKupovineSaPosetiocima(posetilacDAO.NadjiSvePosetioce(),knjigaDAO.SveKnjige());
-        knjigaDAO.PoveziKupce(kupovinaDAO.NadjiSveKupovine());
-        izdavacDAO.Povezi(autorDAO.NadjiSveAutore(), knjigaDAO.SveKnjige());
-        listaZeljaDAO.Povezi(posetilacDAO.NadjiSvePosetioce(),knjigaDAO.SveKnjige());
-
+        Kontroleri kontroleri = new Kontroleri();
         Autori = new ObservableCollection<AutorDTO>();
-        autorController = new AutorController(autorDAO);
+        autorController = kontroleri.AutorController;
         autorController.Subscribe(this);
         Update();
     }
