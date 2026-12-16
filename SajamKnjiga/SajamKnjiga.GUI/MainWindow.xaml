@@ -13,7 +13,12 @@
         <!--StatusBar-->
 
         <ToolBar DockPanel.Dock="Top">
-            <!--Toolbar-->
+            <Button Content="Dodaj" Click="Add_Click" />
+            <Button Content="Izmeni" Click="Edit_Click" />
+            <Button Content="Obriši" Click="Delete_Click" />
+            <Separator />
+            <TextBox x:Name="SearchTextBox" Width="150" />
+            <Button Content="Pretraži" Click="Search_Click" />
         </ToolBar>
 
         <TabControl>
@@ -25,14 +30,14 @@
           ItemsSource="{Binding Autori, UpdateSourceTrigger=PropertyChanged}"
           SelectedItem="{Binding SelectedAutor, UpdateSourceTrigger=PropertyChanged}"
           SelectionMode="Single" IsReadOnly="True">
-    <DataGrid.Columns>
-        <DataGridTextColumn Header="Ime" Binding="{Binding Ime}"/>
-        <DataGridTextColumn Header="Prezime" Binding="{Binding Prezime}"/>
-        <DataGridTextColumn Header="Broj lične karte" Binding="{Binding BrojLicneKarte}"/>
-        <DataGridTextColumn Header="Datum rođenja" Binding="{Binding DatumRodjenja, StringFormat=dd.MM.yyyy.}"/>
-        <DataGridTextColumn Header="Email" Binding="{Binding Email}"/>
-    </DataGrid.Columns>
-</DataGrid>
+            <DataGrid.Columns>
+            <DataGridTextColumn Header="Ime" Binding="{Binding Ime}"/>
+            <DataGridTextColumn Header="Prezime" Binding="{Binding Prezime}"/>
+            <DataGridTextColumn Header="Broj lične karte" Binding="{Binding BrojLicneKarte}"/>
+            <DataGridTextColumn Header="Datum rođenja" Binding="{Binding DatumRodjenja, StringFormat=dd.MM.yyyy.}"/>
+            <DataGridTextColumn Header="Email" Binding="{Binding Email}"/>
+                 </DataGrid.Columns>
+                </DataGrid>
             </TabItem>
             <TabItem Header="Knjige">
                 <DataGrid />

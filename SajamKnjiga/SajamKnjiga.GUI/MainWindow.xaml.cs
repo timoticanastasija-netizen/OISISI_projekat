@@ -46,4 +46,37 @@ public partial class MainWindow : Window, IObserver
             Autori.Add(new AutorDTO(autor));
         }
     }
+    private void Add_Click(object sender, RoutedEventArgs e)
+    {
+        //bice
+    }
+    private void Edit_Click(object sender, RoutedEventArgs e)
+    {
+        //bice
+    }
+    private void Search_Click(object sender, RoutedEventArgs e)
+    {
+        //bice
+    }
+    private void Delete_Click(object sender, RoutedEventArgs e)
+    {
+        if (SelectedAutor == null)
+        {
+            MessageBox.Show("Molim Vas izaberite autora kog zelite da obrisete");
+            return;
+        }
+
+        MessageBoxResult rezultat = MessageBox.Show(
+            "Da li ste sigurni da želite da obrišete autora " + SelectedAutor.Ime + " " + SelectedAutor.Prezime + "?", 
+            "Brisanje autora",
+            MessageBoxButton.YesNo,
+            MessageBoxImage.Question);
+
+        if (rezultat == MessageBoxResult.Yes)
+        {
+            autorController.DeleteAutor(SelectedAutor.Id);
+        }
+        
+    }
+
 }
