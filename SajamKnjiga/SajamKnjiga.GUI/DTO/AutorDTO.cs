@@ -7,7 +7,7 @@ public class
 AutorDTO : INotifyPropertyChanged
 {
     public int  Id { get; set; }
-    private string ime = " ";
+    private string ime = "";
     public string Ime
     {
         get{return ime;}
@@ -20,7 +20,7 @@ AutorDTO : INotifyPropertyChanged
             }
         }
     }
-    private string prezime = " ";
+    private string prezime = "";
     public string Prezime
     {
         get{return prezime;}
@@ -33,7 +33,7 @@ AutorDTO : INotifyPropertyChanged
             }
         }
     }
-    private string brojLicneKarte = " ";
+    private string brojLicneKarte = "";
     public string BrojLicneKarte
     {
         get{return brojLicneKarte;}
@@ -59,7 +59,7 @@ AutorDTO : INotifyPropertyChanged
             }
         }
     }
-    private string email = " ";
+    private string email = "";
     public string Email
     {
         get{return email;}
