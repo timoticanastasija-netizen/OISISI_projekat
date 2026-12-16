@@ -79,6 +79,14 @@ public partial class MainWindow : Window, IObserver
 
     private void Add_Click(object sender, RoutedEventArgs e)
     {
+
+        if (Tabovi.SelectedIndex == 0)
+        {
+            DodajPosetioca dijalog = new DodajPosetioca(posetilacController);
+            dijalog.Owner = this;
+            dijalog.ShowDialog();
+        }
+
         if (Tabovi.SelectedIndex == 1)
         {
             DodajAutora dijalog = new DodajAutora(autorController);

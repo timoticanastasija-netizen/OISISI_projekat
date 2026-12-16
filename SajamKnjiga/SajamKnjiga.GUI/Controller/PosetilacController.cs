@@ -33,7 +33,7 @@ public class PosetilacController
         _posetilacDAO.IzmeniPosetioca(posetilac);
     }
 
-    // Referencijalni integritet (isto kao u konzoli): uz posetioca se brišu njegove kupovine i lista želja
+    // Referencijalni integritet (isto kao u konzoli): uz posetioca se brisu njegove kupovine i lista zelja
     public void DeletePosetilac(int posetilacId)
     {
         Posetilac? posetilac = _posetilacDAO.NadjiPosetiocaPoId(posetilacId);
@@ -49,8 +49,16 @@ public class PosetilacController
         _posetilacDAO.ObrisiPosetioca(posetilac.Id);
     }
 
+    // Broj clanske karte mora biti jedinstven (id = posetilac koga menjamo, njega ne racunamo)
+    public bool PostojiBrojKarte(string brojKarte, int id)
+    {
+        return _posetilacDAO.NadjiSvePosetioce().Any(p => p.BrojClanskeKarte == brojKarte && p.Id != id);
+    }
+
     public void Subscribe(IObserver observer)
     {
         _posetilacDAO.PosetilacSubject.Subscribe(observer);
     }
+
+
 }
