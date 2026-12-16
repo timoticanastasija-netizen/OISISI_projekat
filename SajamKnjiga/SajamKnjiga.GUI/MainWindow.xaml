@@ -5,10 +5,75 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:SajamKnjiga.GUI"
         mc:Ignorable="d"
-        Title="Sajam Knjiga" WindowStartupLocation="CenterScreen">
+        Title="Sajam Knjiga" WindowStartupLocation="CenterScreen" PreviewKeyDown="Window_PreviewKeyDown">
     <DockPanel>
 
         <!--Menu-->
+
+        <Menu DockPanel.Dock="Top">
+            <MenuItem Header="_File">
+                <MenuItem Header="_New" InputGestureText="Ctrl+N" Click="Add_Click">
+                    <MenuItem.Icon>
+                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE710;" />
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem Header="_Save" InputGestureText="Ctrl+S" Click="Save_Click">
+                    <MenuItem.Icon>
+                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE74E;" />
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem Header="_Open">
+                    <MenuItem.Icon>
+                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE8E5;" />
+                    </MenuItem.Icon>
+                    <MenuItem Header="_Posetioci" InputGestureText="Ctrl+1" Click="OpenPosetioci_Click">
+                        <MenuItem.Icon>
+                            <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE716;" />
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <MenuItem Header="_Knjige" InputGestureText="Ctrl+3" Click="OpenKnjige_Click">
+                        <MenuItem.Icon>
+                            <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE8F1;" />
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <MenuItem Header="_Autori" InputGestureText="Ctrl+2" Click="OpenAutori_Click">
+                        <MenuItem.Icon>
+                            <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE77B;" />
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <MenuItem Header="_Izdavači" InputGestureText="Ctrl+4" Click="OpenIzdavaci_Click">
+                        <MenuItem.Icon>
+                            <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE80F;" />
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <MenuItem Header="_Close" InputGestureText="Ctrl+Q" Click="Close_Click">
+                        <MenuItem.Icon>
+                            <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE711;" />
+                        </MenuItem.Icon>
+                    </MenuItem>
+                </MenuItem>
+            </MenuItem>
+            <MenuItem Header="_Edit">
+                <MenuItem Header="_Edit" InputGestureText="Ctrl+E" Click="Edit_Click">
+                    <MenuItem.Icon>
+                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE70F;" />
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem Header="_Delete" InputGestureText="Ctrl+D" Click="Delete_Click">
+                    <MenuItem.Icon>
+                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE74D;" />
+                    </MenuItem.Icon>
+                </MenuItem>
+            </MenuItem>
+            <MenuItem Header="_Help">
+                <MenuItem Header="_About" InputGestureText="F1" Click="About_Click">
+                    <MenuItem.Icon>
+                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE946;" />
+                    </MenuItem.Icon>
+                </MenuItem>
+            </MenuItem>
+        </Menu>
+
 
         <!--StatusBar-->
 

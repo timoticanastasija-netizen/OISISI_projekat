@@ -192,4 +192,75 @@ public partial class MainWindow : Window, IObserver
             }
         }
     }
+
+    // ===== Meni (File, Edit, Help) =====
+
+    private void Save_Click(object sender, RoutedEventArgs e)
+    {
+        // DAO klase upisuju u fajl odmah posle svake promene, pa je sve vec sacuvano
+        MessageBox.Show("Svi podaci su sačuvani.", "Save");
+    }
+
+    private void OpenPosetioci_Click(object sender, RoutedEventArgs e)
+    {
+        Tabovi.SelectedIndex = 0;
+    }
+
+    private void OpenAutori_Click(object sender, RoutedEventArgs e)
+    {
+        Tabovi.SelectedIndex = 1;
+    }
+
+    private void OpenKnjige_Click(object sender, RoutedEventArgs e)
+    {
+        Tabovi.SelectedIndex = 2;
+    }
+
+    private void OpenIzdavaci_Click(object sender, RoutedEventArgs e)
+    {
+        MessageBox.Show("Prozor za upravljanje izdavačima biće dodat u finalnoj verziji.", "Izdavači");
+    }
+
+    private void Close_Click(object sender, RoutedEventArgs e)
+    {
+        Close();
+    }
+
+    private void About_Click(object sender, RoutedEventArgs e)
+    {
+        MessageBox.Show(
+            "Sajam knjiga, verzija 1.0\n" +
+            "Informacioni sistem uprave sajma knjiga, namenjen referentu sajma.\n\n" +
+            "Lidija Vidic, RA213/2025\n" +
+            "Studentkinja Fakulteta tehničkih nauka u Novom Sadu.\n\n" +
+            "Anastasija Timotic, RA194/2023\n" +
+            "Studentkinja Fakulteta tehničkih nauka u Novom Sadu.",
+            "About");
+    }
+
+    // Precice na tastaturi za stavke menija
+    private void Window_PreviewKeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key == Key.F1)
+        {
+            About_Click(sender, e);
+        }
+        else if (Keyboard.Modifiers == ModifierKeys.Control)
+        {
+            switch (e.Key)
+            {
+                case Key.N: Add_Click(sender, e); break;
+                case Key.S: Save_Click(sender, e); break;
+                case Key.E: Edit_Click(sender, e); break;
+                case Key.D: Delete_Click(sender, e); break;
+                case Key.Q: Close_Click(sender, e); break;
+                case Key.D1: OpenPosetioci_Click(sender, e); break;
+                case Key.D2: OpenAutori_Click(sender, e); break;
+                case Key.D3: OpenKnjige_Click(sender, e); break;
+                case Key.D4: OpenIzdavaci_Click(sender, e); break;
+                default: return;
+            }
+            e.Handled = true;
+        }
+    }
 }
