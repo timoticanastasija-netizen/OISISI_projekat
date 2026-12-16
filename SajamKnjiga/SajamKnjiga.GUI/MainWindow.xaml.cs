@@ -8,18 +8,55 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using System.Collections.ObjectModel;
+using SajamKnjiga.Core.DAO;
+using SajamKnjiga.Core.Observer;
+using SajamKnjiga.GUI.Controller;
+using SajamKnjiga.GUI.DTO;
+using SajamKnjiga.Core.Model;
 
 namespace SajamKnjiga.GUI;
 
 /// <summary>
 /// Interaction logic for MainWindow.xaml
 /// </summary>
-public partial class MainWindow : Window
+public partial class MainWindow : Window, IObserver
 {
+    public ObservableCollection<AutorDTO> Autori { get; set; }
+    public AutorDTO? SelectedAutor { get; set; }
+    public AutorController autorController { get; set; }
+
     public MainWindow()
     {
         InitializeComponent();
         Width= SystemParameters.PrimaryScreenWidth*0.75;
         Height= SystemParameters.PrimaryScreenHeight*0.75;
+        DataContext = this;
+
+        KupovinaDAO kupovinaDAO = new KupovinaDAO();
+        ListaZeljaDAO listaZeljaDAO = new ListaZeljaDAO();
+        KnjigaDAO knjigaDAO = new KnjigaDAO(kupovinaDAO, listaZeljaDAO);
+        IzdavacDAO izdavacDAO = new IzdavacDAO();
+        AutorDAO autorDAO = new AutorDAO(knjigaDAO, izdavacDAO);
+        PosetilacDAO posetilacDAO = new PosetilacDAO();
+
+        knjigaDAO.Povezi(autorDAO.NadjiSveAutore());
+        kupovinaDAO.PoveziKupovineSaPosetiocima(posetilacDAO.NadjiSvePosetioce(),knjigaDAO.SveKnjige());
+        knjigaDAO.PoveziKupce(kupovinaDAO.NadjiSveKupovine());
+        izdavacDAO.Povezi(autorDAO.NadjiSveAutore(), knjigaDAO.SveKnjige());
+        listaZeljaDAO.Povezi(posetilacDAO.NadjiSvePosetioce(),knjigaDAO.SveKnjige());
+
+        Autori = new ObservableCollection<AutorDTO>();
+        autorController = new AutorController(autorDAO);
+        autorController.Subscribe(this);
+        Update();
+    }
+    public void Update()
+    {
+        Autori.Clear();
+        foreach (Autor autor in autorController.GetAllAutori())
+        {
+            Autori.Add(new AutorDTO(autor));
+        }
     }
 }

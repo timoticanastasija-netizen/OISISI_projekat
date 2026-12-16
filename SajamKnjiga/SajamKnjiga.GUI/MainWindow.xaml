@@ -21,7 +21,18 @@
                 <DataGrid />
             </TabItem>
             <TabItem Header="Autori">
-                <DataGrid />
+                <DataGrid AutoGenerateColumns="False"
+          ItemsSource="{Binding Autori, UpdateSourceTrigger=PropertyChanged}"
+          SelectedItem="{Binding SelectedAutor, UpdateSourceTrigger=PropertyChanged}"
+          SelectionMode="Single" IsReadOnly="True">
+    <DataGrid.Columns>
+        <DataGridTextColumn Header="Ime" Binding="{Binding Ime}"/>
+        <DataGridTextColumn Header="Prezime" Binding="{Binding Prezime}"/>
+        <DataGridTextColumn Header="Broj lične karte" Binding="{Binding BrojLicneKarte}"/>
+        <DataGridTextColumn Header="Datum rođenja" Binding="{Binding DatumRodjenja, StringFormat=dd.MM.yyyy.}"/>
+        <DataGridTextColumn Header="Email" Binding="{Binding Email}"/>
+    </DataGrid.Columns>
+</DataGrid>
             </TabItem>
             <TabItem Header="Knjige">
                 <DataGrid />
