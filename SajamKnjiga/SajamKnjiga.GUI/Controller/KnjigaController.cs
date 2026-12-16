@@ -21,6 +21,17 @@ public class KnjigaController
     {
         _knjigaDAO.DodajKnjigu(knjiga);
     }
+        public void UpdateKnjiga(Knjiga knjiga)
+    {
+        Knjiga? stara = _knjigaDAO.NadjiKnjigu(knjiga.Id);
+        if (stara != null)
+        {
+            // dijalog ne menja autore i izdavaca, pa ih zadrzavamo
+            knjiga.Autori = stara.Autori;
+            knjiga.IzdavacId = stara.IzdavacId;
+        }
+        _knjigaDAO.IzmeniKnjigu(knjiga);
+    }
 
     public void DeleteKnjiga(int knjigaId)
     {

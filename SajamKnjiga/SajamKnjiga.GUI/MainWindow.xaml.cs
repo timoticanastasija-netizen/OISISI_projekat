@@ -137,6 +137,18 @@ public partial class MainWindow : Window, IObserver
             dijalog.Owner = this;
             dijalog.ShowDialog();
         }
+                if (Tabovi.SelectedIndex == 2)
+        {
+            if (SelectedKnjiga == null)
+            {
+                MessageBox.Show("Molim Vas izaberite knjigu koju želite da izmenite");
+                return;
+            }
+
+            IzmeniKnjigu dijalog = new IzmeniKnjigu(knjigaController, SelectedKnjiga);
+            dijalog.Owner = this;
+            dijalog.ShowDialog();
+        }
     }
 
     private void Search_Click(object sender, RoutedEventArgs e)
