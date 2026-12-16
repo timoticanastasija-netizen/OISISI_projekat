@@ -1,5 +1,6 @@
 using SajamKnjiga.Core.Model;
 using SajamKnjiga.Core.Storage;
+using SajamKnjiga.Core.Observer;
 
 namespace SajamKnjiga.Core.DAO;
 //Nakon izmene cuva se u fajl, a nakon brisanja se uklanja autor sa svih knjiga i uklanja se sef iz izdavaca, pa tek onda iz liste.
@@ -9,6 +10,7 @@ namespace SajamKnjiga.Core.DAO;
         private readonly Storage<Autor> _storage;
         private readonly KnjigaDAO _knjigaDAO;
         private readonly IzdavacDAO _izdavacDAO;
+        public Subject AutorSubject;
 
         public AutorDAO(KnjigaDAO knjigaDAO, IzdavacDAO izdavacDAO)
         {
@@ -16,6 +18,7 @@ namespace SajamKnjiga.Core.DAO;
             _izdavacDAO = izdavacDAO;
             _storage = new Storage<Autor>("autori.txt");
             _autori = _storage.Load();
+            AutorSubject = new Subject();
         }
 
         private int GenerateId()
@@ -30,6 +33,7 @@ namespace SajamKnjiga.Core.DAO;
             autor.Id = GenerateId();
             _autori.Add(autor);
             _storage.Save(_autori);
+            AutorSubject.NotifyObservers();
             return autor;
         }
 
@@ -49,6 +53,7 @@ namespace SajamKnjiga.Core.DAO;
             stari.GodineIskustva = autor.GodineIskustva;
 
             _storage.Save(_autori);
+            AutorSubject.NotifyObservers();
             return stari;
 
         }
@@ -67,6 +72,7 @@ namespace SajamKnjiga.Core.DAO;
             _knjigaDAO.UkloniAutoraSaSvihKnjiga(autor);
             _izdavacDAO.UkloniSefa(autor.Id);
             _autori.Remove(autor);
+            AutorSubject.NotifyObservers();
             _storage.Save(_autori);
             return autor;
         }
