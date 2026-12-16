@@ -1,4 +1,5 @@
 ﻿using SajamKnjiga.Core.Model;
+using SajamKnjiga.Core.Observer;
 using SajamKnjiga.Core.Storage;
 
 namespace SajamKnjiga.Core.DAO;
@@ -10,11 +11,13 @@ public class PosetilacDAO
 
     private readonly List<Posetilac> _posetioci;
     private readonly Storage<Posetilac> _storage;
+    public Subject PosetilacSubject;
 
     public PosetilacDAO()
     {
         _storage = new Storage<Posetilac>("posetioci.txt");
         _posetioci = _storage.Load();
+        PosetilacSubject = new Subject();
     }
 
     private int GenerateId()
@@ -29,6 +32,7 @@ public class PosetilacDAO
         posetilac.Id = GenerateId();
         _posetioci.Add(posetilac);
         _storage.Save(_posetioci);
+        PosetilacSubject.NotifyObservers();
         return posetilac;
     }
 
@@ -47,6 +51,7 @@ public class PosetilacDAO
         stari.TrenutnaGodinaClanstva = posetilac.TrenutnaGodinaClanstva;
         stari.Status = posetilac.Status;
         _storage.Save(_posetioci);
+        PosetilacSubject.NotifyObservers();
         return stari;
     }
 
@@ -62,6 +67,7 @@ public class PosetilacDAO
             return null;
         _posetioci.Remove(posetilac);
         _storage.Save(_posetioci);
+        PosetilacSubject.NotifyObservers();
         return posetilac;
     }
 
