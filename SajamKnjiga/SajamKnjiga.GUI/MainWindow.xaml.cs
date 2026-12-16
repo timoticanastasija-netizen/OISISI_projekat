@@ -97,6 +97,20 @@ public partial class MainWindow : Window, IObserver
 
     private void Edit_Click(object sender, RoutedEventArgs e)
     {
+
+        if (Tabovi.SelectedIndex == 0)
+        {
+            if (SelectedPosetilac == null)
+            {
+                MessageBox.Show("Molim Vas izaberite posetioca kog želite da izmenite");
+                return;
+            }
+
+            IzmeniPosetioca dijalog = new IzmeniPosetioca(posetilacController, SelectedPosetilac);
+            dijalog.Owner = this;
+            dijalog.ShowDialog();
+        }
+
         if (Tabovi.SelectedIndex == 1)
         {
             if (SelectedAutor == null)
