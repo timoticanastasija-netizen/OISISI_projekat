@@ -27,6 +27,10 @@ public partial class MainWindow : Window, IObserver
     public KnjigaDTO? SelectedKnjiga { get; set; }
     public KnjigaController knjigaController { get; set; }
 
+    public ObservableCollection<PosetilacDTO> Posetioci { get; set; }
+    public PosetilacDTO? SelectedPosetilac { get; set; }
+    public PosetilacController posetilacController { get; set; }
+
     public MainWindow()
     {
         InitializeComponent();
@@ -44,6 +48,11 @@ public partial class MainWindow : Window, IObserver
         knjigaController = kontroleri.KnjigaController;
         knjigaController.Subscribe(this);
 
+
+        Posetioci = new ObservableCollection<PosetilacDTO>();
+        posetilacController = kontroleri.PosetilacController;
+        posetilacController.Subscribe(this);
+
         Update();
     }
 
@@ -59,6 +68,12 @@ public partial class MainWindow : Window, IObserver
         foreach (Knjiga knjiga in knjigaController.GetAllKnjige())
         {
             Knjige.Add(new KnjigaDTO(knjiga));
+        }
+        
+        Posetioci.Clear();
+        foreach (Posetilac posetilac in posetilacController.GetAllPosetioci())
+        {
+            Posetioci.Add(new PosetilacDTO(posetilac));
         }
     }
 

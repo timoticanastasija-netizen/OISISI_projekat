@@ -6,6 +6,7 @@ public class Kontroleri
 {
     public AutorController AutorController { get; set; }
     public KnjigaController KnjigaController { get; set; }
+    public PosetilacController PosetilacController { get; set; }
 
     public Kontroleri()
     {
@@ -24,5 +25,6 @@ public class Kontroleri
 
         AutorController = new AutorController(autorDAO);
         KnjigaController = new KnjigaController(knjigaDAO);
+        PosetilacController = new PosetilacController(posetilacDAO, kupovinaDAO, listaZeljaDAO);
     }
 }
