@@ -5,8 +5,28 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:SajamKnjiga.GUI"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
+        Title="Sajam Knjiga" WindowStartupLocation="CenterScreen">
+    <DockPanel>
 
-    </Grid>
+        <!--Menu-->
+
+        <!--StatusBar-->
+
+        <ToolBar DockPanel.Dock="Top">
+            <!--Toolbar-->
+        </ToolBar>
+
+        <TabControl>
+            <TabItem Header="Posetioci">
+                <DataGrid />
+            </TabItem>
+            <TabItem Header="Autori">
+                <DataGrid />
+            </TabItem>
+            <TabItem Header="Knjige">
+                <DataGrid />
+            </TabItem>
+        </TabControl>
+
+    </DockPanel>
 </Window>
