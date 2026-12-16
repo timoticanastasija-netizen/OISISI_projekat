@@ -77,6 +77,15 @@
 
         <!--StatusBar-->
 
+        <StatusBar DockPanel.Dock="Bottom">
+            <StatusBarItem>
+                <TextBlock x:Name="StatusNaziv" Text="Sajam knjiga - Posetioci" />
+            </StatusBarItem>
+            <StatusBarItem HorizontalAlignment="Right">
+                <TextBlock x:Name="StatusVreme" />
+            </StatusBarItem>
+        </StatusBar>
+
         <ToolBar DockPanel.Dock="Top">
             <Button Content="Dodaj" Click="Add_Click" />
             <Button Content="Izmeni" Click="Edit_Click" />
@@ -86,7 +95,7 @@
             <Button Content="Pretraži" Click="Search_Click" />
         </ToolBar>
 
-        <TabControl x:Name="Tabovi">
+        <TabControl x:Name="Tabovi" SelectionChanged="Tabovi_SelectionChanged">
             <TabItem Header="Posetioci">
     <DataGrid AutoGenerateColumns="False"
               ItemsSource="{Binding Posetioci, UpdateSourceTrigger=PropertyChanged}"

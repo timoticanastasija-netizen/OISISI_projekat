@@ -14,6 +14,7 @@ using SajamKnjiga.GUI.Controller;
 using SajamKnjiga.GUI.DTO;
 using SajamKnjiga.Core.Model;
 using SajamKnjiga.GUI.View;
+using System.Windows.Threading;
 
 namespace SajamKnjiga.GUI;
 
@@ -52,6 +53,13 @@ public partial class MainWindow : Window, IObserver
         Posetioci = new ObservableCollection<PosetilacDTO>();
         posetilacController = kontroleri.PosetilacController;
         posetilacController.Subscribe(this);
+
+        // sat u status baru se osvezava svake sekunde
+        DispatcherTimer tajmer = new DispatcherTimer();
+        tajmer.Interval = TimeSpan.FromSeconds(1);
+        tajmer.Tick += Tajmer_Tick;
+        tajmer.Start();
+        OsveziVreme();
 
         Update();
     }
@@ -263,4 +271,28 @@ public partial class MainWindow : Window, IObserver
             e.Handled = true;
         }
     }
+
+
+    // ===== Status bar =====
+
+    private void Tajmer_Tick(object? sender, EventArgs e)
+    {
+        OsveziVreme();
+    }
+
+    private void OsveziVreme()
+    {
+        StatusVreme.Text = DateTime.Now.ToString("HH:mm  dd.MM.yyyy.");
+    }
+
+    private void Tabovi_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        // i klik na red u tabeli salje ovaj dogadjaj, pa reagujemo samo na promenu taba
+        if (e.Source != Tabovi || StatusNaziv == null)
+            return;
+
+        TabItem tab = (TabItem)Tabovi.SelectedItem;
+        StatusNaziv.Text = "Sajam knjiga - " + tab.Header;
+    }
+
 }
