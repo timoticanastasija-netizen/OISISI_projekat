@@ -101,6 +101,12 @@ public partial class MainWindow : Window, IObserver
             dijalog.Owner = this;
             dijalog.ShowDialog();
         }
+        if (Tabovi.SelectedIndex == 2)
+        {
+            DodajKnjigu dijalog = new DodajKnjigu(knjigaController);
+            dijalog.Owner = this;
+            dijalog.ShowDialog();
+        }
     }
 
     private void Edit_Click(object sender, RoutedEventArgs e)

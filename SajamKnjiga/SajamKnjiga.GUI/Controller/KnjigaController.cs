@@ -17,6 +17,10 @@ public class KnjigaController
     {
         return _knjigaDAO.SveKnjige();
     }
+     public void AddKnjiga(Knjiga knjiga)
+    {
+        _knjigaDAO.DodajKnjigu(knjiga);
+    }
 
     public void DeleteKnjiga(int knjigaId)
     {

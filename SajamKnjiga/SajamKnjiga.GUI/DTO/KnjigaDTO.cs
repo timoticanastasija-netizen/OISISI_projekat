@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using System.Text.RegularExpressions;
 using SajamKnjiga.Core.Model;
 
 namespace SajamKnjiga.GUI.DTO;
@@ -76,6 +77,74 @@ public class KnjigaDTO : INotifyPropertyChanged
             }
         }
     }
+    private int brojStrana;
+    public int BrojStrana
+    {
+        get { return brojStrana; }
+        set
+        {
+            if (value != brojStrana)
+            {
+                brojStrana = value;
+                OnPropertyChanged("BrojStrana");
+            }
+        }
+    }
+       public string Error => "";
+
+    public string this[string columnName]
+    {
+        get
+        {
+            if (columnName == "Isbn")
+            {
+                if (!Regex.IsMatch(Isbn, @"^[0-9-]{10,17}$"))
+                    return "ISBN sadrži 10 do 17 cifara i crtica";
+            }
+            else if (columnName == "Naziv")
+            {
+                if (string.IsNullOrWhiteSpace(Naziv))
+                    return "Naziv je obavezan";
+            }
+            else if (columnName == "Cena")
+            {
+                if (Cena <= 0)
+                    return "Cena mora biti veća od nule";
+            }
+            else if (columnName == "GodinaIzdavanja")
+            {
+                if (GodinaIzdavanja < 1000 || GodinaIzdavanja > DateTime.Now.Year)
+                    return "Godina izdanja nije ispravna";
+            }
+            else if (columnName == "Zanr")
+            {
+                if (string.IsNullOrWhiteSpace(Zanr))
+                    return "Žanr je obavezan";
+            }
+            else if (columnName == "BrojStrana")
+            {
+                if (BrojStrana <= 0)
+                    return "Broj strana mora biti veći od nule";
+            }
+            return "";
+        }
+    }
+
+    private readonly string[] _validatedProperties =
+        { "Isbn", "Naziv", "Cena", "GodinaIzdavanja", "Zanr", "BrojStrana" };
+
+    public bool IsValid
+    {
+        get
+        {
+            foreach (var property in _validatedProperties)
+            {
+                if (this[property] != "")
+                    return false;
+            }
+            return true;
+        }
+    }
 
     public KnjigaDTO()
     {
@@ -89,6 +158,19 @@ public class KnjigaDTO : INotifyPropertyChanged
         Cena = knjiga.Cena;
         GodinaIzdavanja = knjiga.GodinaIzdavanja;
         Zanr = knjiga.Zanr;
+        BrojStrana = knjiga.BrojStrana;
+    }
+     public Knjiga toKnjiga()
+    {
+        Knjiga knjiga = new Knjiga();
+        knjiga.Id = Id;
+        knjiga.Isbn = Isbn;
+        knjiga.Naziv = Naziv;
+        knjiga.Cena = Cena;
+        knjiga.GodinaIzdavanja = GodinaIzdavanja;
+        knjiga.Zanr = Zanr;
+        knjiga.BrojStrana = BrojStrana;
+        return knjiga;
     }
 
     public event PropertyChangedEventHandler? PropertyChanged;
@@ -98,6 +180,7 @@ public class KnjigaDTO : INotifyPropertyChanged
         if (PropertyChanged != null)
         {
             PropertyChanged(this, new PropertyChangedEventArgs(name));
+            PropertyChanged(this, new PropertyChangedEventArgs("IsValid"));
         }
     }
 }
