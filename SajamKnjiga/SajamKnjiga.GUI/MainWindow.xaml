@@ -86,13 +86,21 @@
             </StatusBarItem>
         </StatusBar>
 
-        <ToolBar DockPanel.Dock="Top">
-            <Button Content="Dodaj" Click="Add_Click" />
-            <Button Content="Izmeni" Click="Edit_Click" />
-            <Button Content="Obriši" Click="Delete_Click" />
+                <ToolBar DockPanel.Dock="Top">
+            <Button Click="Add_Click" ToolTip="Dodaj (Ctrl+N)">
+                <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE710;" FontSize="16" />
+            </Button>
+            <Button Click="Edit_Click" ToolTip="Izmeni (Ctrl+E)">
+                <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE70F;" FontSize="16" />
+            </Button>
+            <Button Click="Delete_Click" ToolTip="Obriši (Ctrl+D)">
+                <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE74D;" FontSize="16" />
+            </Button>
             <Separator />
-            <TextBox x:Name="SearchTextBox" Width="150" />
-            <Button Content="Pretraži" Click="Search_Click" />
+            <TextBox x:Name="SearchTextBox" Width="150" ToolTip="Unesite tekst za pretragu" />
+            <Button Click="Search_Click" ToolTip="Pretraži">
+                <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE721;" FontSize="16" />
+            </Button>
         </ToolBar>
 
         <TabControl x:Name="Tabovi" SelectionChanged="Tabovi_SelectionChanged">
