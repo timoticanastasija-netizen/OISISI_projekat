@@ -132,6 +132,27 @@ public partial class MainWindow : Window, IObserver
 
     private void Delete_Click(object sender, RoutedEventArgs e)
     {
+
+        if (Tabovi.SelectedIndex == 0)
+        {
+            if (SelectedPosetilac == null)
+            {
+                MessageBox.Show("Molim Vas izaberite posetioca kog želite da obrišete");
+                return;
+            }
+
+            MessageBoxResult rezultat = MessageBox.Show(
+                "Da li ste sigurni da želite da obrišete posetioca " + SelectedPosetilac.Ime + " " + SelectedPosetilac.Prezime + "?",
+                "Brisanje posetioca",
+                MessageBoxButton.YesNo,
+                MessageBoxImage.Question);
+
+            if (rezultat == MessageBoxResult.Yes)
+            {
+                posetilacController.DeletePosetilac(SelectedPosetilac.Id);
+            }
+        }
+
         if (Tabovi.SelectedIndex == 1)
         {
             if (SelectedAutor == null)
