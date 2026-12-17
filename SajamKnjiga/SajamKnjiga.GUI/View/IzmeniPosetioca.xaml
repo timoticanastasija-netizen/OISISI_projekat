@@ -13,8 +13,10 @@
             </StackPanel>
         </ControlTemplate>
     </Window.Resources>
-    <Grid Margin="10">
-        <Grid.ColumnDefinitions>
+    <TabControl Margin="5">
+        <TabItem Header="Informacije">
+            <Grid Margin="10">
+                <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*" />
             <ColumnDefinition Width="2*" />
         </Grid.ColumnDefinitions>
@@ -104,4 +106,12 @@
             <Button Content="Odustani" Width="90" Click="Odustani_Click" />
         </StackPanel>
     </Grid>
+        </TabItem>
+        <TabItem Header="Kupljene">
+            <TextBlock Margin="10" Text="Spisak kupljenih knjiga (finalni projekat)" />
+        </TabItem>
+        <TabItem Header="Želje">
+            <TextBlock Margin="10" Text="Lista želja (finalni projekat)" />
+        </TabItem>
+    </TabControl>
 </Window>
