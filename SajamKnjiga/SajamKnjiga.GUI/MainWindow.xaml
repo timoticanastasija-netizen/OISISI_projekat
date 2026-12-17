@@ -5,7 +5,8 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:SajamKnjiga.GUI"
         mc:Ignorable="d"
-        Title="Sajam Knjiga" WindowStartupLocation="CenterScreen" PreviewKeyDown="Window_PreviewKeyDown">
+        Title="Sajam Knjiga" WindowStartupLocation="CenterScreen" PreviewKeyDown="Window_PreviewKeyDown"
+        Background="{StaticResource Pozadina}">
     <DockPanel>
 
         <!--Menu-->

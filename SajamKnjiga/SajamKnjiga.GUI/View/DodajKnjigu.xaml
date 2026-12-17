@@ -3,7 +3,9 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Dodavanje knjige" Width="450"
         SizeToContent="Height" ResizeMode="NoResize"
-        WindowStartupLocation="CenterOwner">
+        WindowStartupLocation="CenterOwner"
+        Background="{StaticResource Pozadina}"
+        >
     <Window.Resources>
         <ControlTemplate x:Key="ValidationTemplate">
             <StackPanel>

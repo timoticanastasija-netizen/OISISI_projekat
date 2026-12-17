@@ -4,7 +4,9 @@
         xmlns:model="clr-namespace:SajamKnjiga.Core.Model;assembly=SajamKnjiga.Core"
         Title="Izmena posetioca" Width="450"
         SizeToContent="Height" ResizeMode="NoResize"
-        WindowStartupLocation="CenterOwner">
+        WindowStartupLocation="CenterOwner"
+        Background="{StaticResource Pozadina}"
+        >
     <Window.Resources>
         <ControlTemplate x:Key="ValidationTemplate">
             <StackPanel>
