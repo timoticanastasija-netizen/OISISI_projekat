@@ -7,58 +7,48 @@ OISISI projekat - desktop aplikacija za referenta sajma knjiga
 
 ## Struktura projekta
 
-    SajamKnjiga.Core - modeli, serijalizacija, cuvanje u fajlove, DAO klase i Observer
+| Projekat | Sadržaj |
+|---|---|
+| `SajamKnjiga.Core` | modeli, serijalizacija, čuvanje u fajlove, DAO klase, Observer |
+| `SajamKnjiga.CLI` | konzolna aplikacija (meniji za sve entitete) |
+| `SajamKnjiga.GUI` | WPF aplikacija (prozori, kontroleri, DTO klase, dijalozi) |
+| `Data` | tekstualni fajlovi sa podacima (pravi se automatski pri prvom pokretanju) |
 
-    SajamKnjiga.CLI - konzolna aplikacija (meniji za sve entitete)
-
-    SajamKnjiga.GUI - WPF aplikacija (glavni prozor, kontroleri, DTO klase i dijalozi)
-
-    Data - tekstualni fajlovi sa podacima, pravi se automatski pri prvom pokretanju
-
-## Pokretanje
-
-Otvoriti `SajamKnjiga/SajamKnjiga.slnx` u Visual Studiju. Za grafičku aplikaciju
-postaviti `SajamKnjiga.GUI` kao startup projekat (desni klik → Set as Startup Project),
-a za konzolnu `SajamKnjiga.CLI`.
 
 ## Podela posla
 
-### Kontrolna tačka 1 (model, serijalizacija, konzola)
+### Kontrolna tačka 1 – model, serijalizacija, konzola
 
 #### Lidija Vidic (Student 1)
-- Kreiranje solution-a (Core i CLI projekti)
-- Serijalizacija i čuvanje u fajlove: `ISerializable`, `Serializer`, `Storage`, `Putanje`, `CsvFormat`
-- Posetilac: `Posetilac`, `StatusPosetioca`, `PosetilacDAO`, `PosetilacConsoleView`
-- Kupovina: `Kupovina`, `KupovinaDAO`, `KupovinaConsoleView`, prosečna ocena posetioca
-- Izdavač: `Izdavac`, `IzdavacDAO`, `IzdavacConsoleView` (provera šefa izdavača)
+- Kreiranje solution-a sa Core i CLI projektima
+- Serijalizacija: `ISerializable`, `Serializer`, `Storage`, `Putanje`, `CsvFormat`
+- Posetilac: model, `PosetilacDAO`, konzolni meni
+- Kupovina: model, `KupovinaDAO`, konzolni meni, prosečna ocena posetioca
+- Izdavač: model, `IzdavacDAO`, konzolni meni, provera šefa izdavača
 - Lista želja: `StavkaListeZelja`, `ListaZeljaDAO`
-- Učitavanje i povezivanje izdavača i lista želja u `Program.cs`
 
 #### Anastasija Timotic (Student 2)
-- Adresa, autor i knjiga: `Adresa`, `Autor`, `Knjiga`, `AutorKnjiga`
-- `AutorDAO`, `KnjigaDAO` (veza autor–knjiga, kupci knjige)
-- `ConsoleViewUtils` (unos podataka u konzoli)
-- `AutorConsoleView`, `KnjigaConsoleView`
-- Glavni meni i učitavanje podataka u `Program.cs`
+- Adresa: model
+- Autor: model, `AutorDAO`, konzolni meni
+- Knjiga: model, `KnjigaDAO`, konzolni meni, veza autor–knjiga (`AutorKnjiga`)
+- Glavni meni konzole, učitavanje podataka, `ConsoleViewUtils`
 - Referencijalni integritet pri brisanju autora i knjige
 
-### Kontrolna tačka 2 (grafički interfejs, WPF)
+### Kontrolna tačka 2 – grafički interfejs (WPF)
 
 #### Lidija Vidic (Student 1)
-- Meni (`File`, `Edit`, `Help`) sa ikonicama i prečicama na tastaturi, prozor `About` (#menu_bar)
-- Status bar: naziv aplikacije, naziv otvorenog taba, datum i vreme (#status_bar)
-- Observer u `PosetilacDAO`
-- `PosetilacDTO` sa validacijom, `PosetilacController`
-- Prikaz posetilaca u tabeli (#prikaz_posetilaca)
-- Dijalog za dodavanje posetioca `DodajPosetioca`, sa proverom jedinstvenog broja članske karte (#dodavanje_posetioca)
-- Dijalog za izmenu posetioca `IzmeniPosetioca`, sa tabovima Informacije, Kupljene i Želje (#izmena_posetioca)
-- Brisanje posetioca uz potvrdu, zajedno sa njegovim kupovinama i listom želja (#brisanje_posetioca)
+- Meni `File` / `Edit` / `Help` sa ikonicama i prečicama, prozor `About` (#menu_bar)
+- Status bar sa nazivom aplikacije i taba, datumom i vremenom (#status_bar)
+- Posetioci: prikaz, dodavanje, izmena (tabovi Informacije, Kupljene, Želje) i brisanje
+  (#prikaz_posetilaca, #dodavanje_posetioca, #izmena_posetioca, #brisanje_posetioca)
+- Knjige: dodavanje i izmena (#dodavanje_knjige, #izmena_knjige)
+- `PosetilacDTO`, `PosetilacController`, Observer u `PosetilacDAO`
 
 #### Anastasija Timotic (Student 2)
-- WPF projekat `SajamKnjiga.GUI`, glavni prozor (3/4 ekrana, centriran) sa tabovima (#glavni_prozor)
+- WPF projekat, glavni prozor 3/4 ekrana sa tabovima (#glavni_prozor)
 - Toolbar sa ikonicama i tooltip-ovima (#toolbar)
-- Observer (`Subject`, `IObserver`) i obaveštavanje u `AutorDAO` i `KnjigaDAO`
-- `Kontroleri` (pravljenje i povezivanje DAO objekata)
-- `AutorDTO`, `AutorController`, prikaz, dodavanje, izmena i brisanje autora (#prikaz_autora, #dodavanje_autora, #izmena_autora, #brisanje_autora)
-- `KnjigaDTO`, `KnjigaController`, prikaz i brisanje knjiga (#prikaz_knjiga, #brisanje_knjige)
-- Dijalozi za dodavanje i izmenu knjige `DodajKnjigu`, `IzmeniKnjigu` (#dodavanje_knjige, #izmena_knjige; po specifikaciji stavke prvog studenta, uradila Anastasija)
+- Autori: prikaz, dodavanje, izmena i brisanje
+  (#prikaz_autora, #dodavanje_autora, #izmena_autora, #brisanje_autora)
+- Knjige: prikaz i brisanje (#prikaz_knjiga, #brisanje_knjige)
+- `AutorDTO`, `KnjigaDTO`, `AutorController`, `KnjigaController`, `Kontroleri`,
+  Observer (`Subject`, `IObserver`)
